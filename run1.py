@@ -44,6 +44,7 @@ st.sidebar.caption('Educational demonstration only; not a real lending decision.
 if page == 'Home':
     st.title('LOAN PREDICTION :')
     st.image(str(ROOT/'loan_image.jpg'))
+    st.write('@DSU for learning purposes only')
     st.markdown('Dataset :')
     data = load_data()
     # The loan ID is not a model feature; omit it from the hosted preview.
@@ -57,16 +58,16 @@ else:
     st.sidebar.header('Information about the client :')
     s=st.sidebar
     row={
-        'ApplicantIncome':s.slider('ApplicantIncome',0,10000,0),
-        'CoapplicantIncome':s.slider('CoapplicantIncome',0,10000,0),
-        'LoanAmount':s.slider('LoanAmount in K$',9.0,700.0,200.0),
-        'Loan_Amount_Term':s.selectbox('Loan_Amount_Term',[12.0,36.0,60.0,84.0,120.0,180.0,240.0,300.0,360.0,480.0],index=5),
-        'Credit_History':s.radio('Credit_History',[0.0,1.0]),
         'Gender':s.radio('Gender',['Male','Female']),
         'Married':s.radio('Married',['No','Yes']),
         'Self_Employed':s.radio('Self Employed',['No','Yes']),
         'Dependents':s.radio('Dependents',['0','1','2','3+']),
         'Education':s.radio('Education',['Graduate','Not Graduate']),
+        'ApplicantIncome':s.slider('ApplicantIncome',0,10000,0),
+        'CoapplicantIncome':s.slider('CoapplicantIncome',0,10000,0),
+        'LoanAmount':s.slider('LoanAmount in K$',9.0,700.0,200.0),
+        'Loan_Amount_Term':s.selectbox('Loan_Amount_Term',[12.0,36.0,60.0,84.0,120.0,180.0,240.0,300.0,360.0]),
+        'Credit_History':s.radio('Credit_History',[0.0,1.0]),
         'Property_Area':s.radio('Property_Area',['Rural','Urban','Semiurban']),
     }
     features = encode(pd.DataFrame([row]))
