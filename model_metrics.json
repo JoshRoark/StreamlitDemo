@@ -1,0 +1,25 @@
+{
+  "scikit_learn": "1.8.0",
+  "training_rows": 521,
+  "evaluation_rows": 93,
+  "accuracy": 0.8709677419354839,
+  "features": [
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "LoanAmount",
+    "Loan_Amount_Term",
+    "Credit_History",
+    "Male",
+    "Married_yes",
+    "Dependents_0",
+    "Dependents_1",
+    "Dependents_2",
+    "Dependents_3+",
+    "Graduate",
+    "Self_Employed_yes",
+    "Rural",
+    "Semiurban",
+    "Urban"
+  ],
+  "random_state": 3
+}

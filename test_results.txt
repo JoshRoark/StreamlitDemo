@@ -1,0 +1,9 @@
+test_binary_encoding (test_model.ModelTests.test_binary_encoding) ... ok
+test_one_hot_encoding (test_model.ModelTests.test_one_hot_encoding) ... ok
+test_predictions (test_model.ModelTests.test_predictions) ... ok
+test_schema (test_model.ModelTests.test_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.091s
+
+OK
