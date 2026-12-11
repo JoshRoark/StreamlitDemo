@@ -1,6 +1,5 @@
 """Educational Streamlit loan-status classification demonstration."""
 import base64
-import pickle
 import pandas as pd
 import streamlit as st
 from utils import ROOT, FEATURES, encode
@@ -13,10 +12,23 @@ def load_data():
 
 @st.cache_resource
 def load_model():
-    # This artifact is generated from train.csv by train_model.py in this repository.
-    # Never load a pickle supplied by an app user.
-    with (ROOT/'RF.sav').open('rb') as f:
-        model = pickle.load(f)
+    # Train in the deployed environment; avoid cross-version pickle loading.
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+
+    raw = pd.read_csv(ROOT / 'train.csv', dtype={'Dependents': str})
+    y = raw.pop('Loan_Status').map({'N': 0, 'Y': 1})
+    a, _, ya, _ = train_test_split(raw, y, test_size=.15, random_state=3)
+    a = a.copy()
+    for col in ['Gender', 'Married', 'Dependents', 'Self_Employed', 'Credit_History']:
+        a[col] = a[col].fillna(a[col].mode()[0])
+    for col in ['LoanAmount', 'Loan_Amount_Term']:
+        a[col] = a[col].fillna(a[col].median())
+    model = RandomForestClassifier(
+        n_estimators=1000, max_features=15, max_depth=5,
+        bootstrap=True, random_state=3,
+    )
+    model.fit(encode(a), ya)
     if list(model.feature_names_in_) != FEATURES:
         raise ValueError('Model feature schema does not match application.')
     return model
